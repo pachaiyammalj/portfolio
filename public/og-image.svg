@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Pachaiyammal J portfolio preview">
+  <rect width="1200" height="630" fill="#020617" />
+  <rect x="70" y="70" width="1060" height="490" rx="36" fill="#0f172a" stroke="#1e293b" stroke-width="2" />
+  <circle cx="960" cy="176" r="150" fill="url(#g)" opacity="0.25" />
+  <circle cx="260" cy="470" r="180" fill="url(#g)" opacity="0.2" />
+  <text x="110" y="250" fill="#f8fafc" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="700">Pachaiyammal J</text>
+  <text x="110" y="320" fill="#67e8f9" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="600">AI &amp; Data Science Engineer</text>
+  <text x="110" y="380" fill="#cbd5e1" font-family="Inter, Arial, sans-serif" font-size="24">Portfolio • Python • Data Analytics • ML • Software Development</text>
+  <rect x="110" y="420" width="220" height="56" rx="28" fill="#3B82F6" />
+  <text x="152" y="458" fill="white" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="600">Explore portfolio</text>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3B82F6" />
+      <stop offset="1" stop-color="#8B5CF6" />
+    </linearGradient>
+  </defs>
+</svg>
