@@ -6,17 +6,14 @@ import {
   BrainCircuit,
   BriefcaseBusiness,
   ChartColumnBig,
-  CircleCheckBig,
   Code2,
   Cpu,
   Database,
   Download,
-  GraduationCap,
   Mail,
   MapPin,
   Phone,
   Sparkles,
-  Stars,
   TrendingUp,
   UserRound,
   Workflow,
@@ -26,13 +23,10 @@ import { useEffect, useState, type FormEvent } from 'react';
 import emailjs from '@emailjs/browser';
 import { ProjectModal } from './components/ProjectModal';
 import { SectionTitle } from './components/SectionTitle';
-import { ThemeToggle } from './components/ThemeToggle';
 import {
   aboutStats,
-  achievements,
   certifications,
   contactLinks,
-  educationEntries,
   experiences,
   heroRoles,
   projects,
@@ -40,12 +34,9 @@ import {
 } from './data/content';
 import type { ProjectItem } from './data/content';
 
-type ThemeMode = 'dark' | 'light';
-
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
 function App() {
-  const [theme, setTheme] = useState<ThemeMode>('dark');
   const [activeRole, setActiveRole] = useState(0);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -54,17 +45,10 @@ function App() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem('portfolio-theme') as ThemeMode | null;
-    if (savedTheme) {
-      setTheme(savedTheme);
-    }
+    document.documentElement.classList.toggle('dark', true);
+    document.documentElement.style.colorScheme = 'dark';
+    window.localStorage.setItem('portfolio-theme', 'dark');
   }, []);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-    document.documentElement.style.colorScheme = theme;
-    window.localStorage.setItem('portfolio-theme', theme);
-  }, [theme]);
 
   useEffect(() => {
     const interval = window.setInterval(() => {
@@ -91,9 +75,7 @@ function App() {
     document.title = 'Pachaiyammal J | AI & Data Science Engineer';
   }, []);
 
-  const toggleTheme = () => {
-    setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
-  };
+  const resumeUrl = `${import.meta.env.BASE_URL}Pachaiyammal_J_Resume.pdf`;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -130,16 +112,16 @@ function App() {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <a href="#hero" className="text-lg font-semibold tracking-[0.25em] text-slate-50">
-            PJ.
+            Portfolio
           </a>
           <nav className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
             <a href="#about" className="transition hover:text-white">About</a>
             <a href="#skills" className="transition hover:text-white">Skills</a>
             <a href="#experience" className="transition hover:text-white">Experience</a>
             <a href="#projects" className="transition hover:text-white">Projects</a>
+            <a href="#certifications" className="transition hover:text-white">Certifications</a>
             <a href="#contact" className="transition hover:text-white">Contact</a>
           </nav>
-          <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </div>
       </header>
 
@@ -163,10 +145,10 @@ function App() {
                 <span className="h-7 w-[2px] animate-pulse bg-cyan-400" />
               </div>
               <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
-                I build practical AI solutions, analytics experiences, and scalable software products with a strong focus on clarity, performance, and measurable outcomes.
+                Aspiring AI & Data Science Engineer passionate about building innovative, data-driven solutions. Seeking an entry-level IT opportunity to apply my skills, contribute to impactful projects, and grow professionally.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <a href="#resume" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:translate-y-[-2px]">
+                <a href={resumeUrl} target="_blank" rel="noreferrer" download="Pachaiyammal_J_Resume.pdf" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:translate-y-[-2px]">
                   <Download size={16} />
                   Download Resume
                 </a>
@@ -190,8 +172,8 @@ function App() {
               <div className="rounded-[36px] border border-white/10 bg-slate-900/70 p-6 shadow-soft backdrop-blur-xl sm:p-8">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-semibold uppercase tracking-[0.35em] text-slate-400">Profile snapshot</p>
-                    <h2 className="mt-2 text-2xl font-semibold text-white">Fresher with momentum</h2>
+                    <p className="text-sm font-semibold uppercase tracking-[0.35em] text-slate-400">Professional profile</p>
+                    <h2 className="mt-2 text-2xl font-semibold text-white">Aspiring AI & Data Science Engineer</h2>
                   </div>
                   <div className="rounded-full border border-cyan-400/30 bg-cyan-400/10 p-3 text-cyan-300">
                     <BrainCircuit size={22} />
@@ -205,7 +187,7 @@ function App() {
                     </div>
                     <div>
                       <p className="text-lg font-semibold text-white">Pachaiyammal J</p>
-                      <p className="text-sm text-slate-400">AI & Data Science Engineer</p>
+                      <p className="text-sm text-slate-400">Emerging professional • AI & Data Science</p>
                     </div>
                   </div>
 
@@ -213,16 +195,16 @@ function App() {
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                       <div className="flex items-center gap-2 text-cyan-300">
                         <Code2 size={16} />
-                        <span className="text-sm font-semibold">Core strength</span>
+                        <span className="text-sm font-semibold">Core focus</span>
                       </div>
-                      <p className="mt-3 text-sm leading-7 text-slate-300">Turning data, ML, and software thinking into polished, business-ready products.</p>
+                      <p className="mt-3 text-sm leading-7 text-slate-300">Building practical AI, analytics, and software solutions with strong technical depth and business awareness.</p>
                     </div>
                     <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
                       <div className="flex items-center gap-2 text-violet-300">
                         <ChartColumnBig size={16} />
-                        <span className="text-sm font-semibold">Impact focus</span>
+                        <span className="text-sm font-semibold">Career goal</span>
                       </div>
-                      <p className="mt-3 text-sm leading-7 text-slate-300">Building solutions that are useful, efficient, and clear for real users and teams.</p>
+                      <p className="mt-3 text-sm leading-7 text-slate-300">Seeking an entry-level IT opportunity to contribute meaningfully and grow professionally.</p>
                     </div>
                   </div>
                 </div>
@@ -235,23 +217,8 @@ function App() {
           <div className="mx-auto max-w-7xl rounded-[32px] border border-white/10 bg-white/5 p-6 shadow-soft backdrop-blur-xl sm:p-8 lg:p-10">
             <SectionTitle eyebrow="About me" title="A thoughtful engineer with depth and direction." description="I bring a strong blend of AI, analytics, software development, and communication skills to every project I touch." />
 
-            <div className="mt-10 grid gap-8 lg:grid-cols-[0.7fr_1.3fr]">
-              <div className="rounded-[28px] border border-white/10 bg-slate-900/70 p-6">
-                <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-sky-500 to-violet-600 text-2xl font-semibold text-white">
-                  PJ
-                </div>
-                <h3 className="mt-6 text-2xl font-semibold text-white">Driven by curiosity and execution</h3>
-                <p className="mt-4 text-base leading-8 text-slate-300">
-                  I am a fresher who enjoys solving real-world problems through data-driven thinking and modern engineering practices. My experience spans internships, machine learning experiments, web development, and analytical storytelling that translates technical work into useful business value.
-                </p>
-                <div className="mt-6 space-y-3 text-sm text-slate-300">
-                  <div className="flex items-start gap-3"><MapPin size={16} className="mt-1 text-cyan-400" /><span>Chennai, Tamil Nadu, India</span></div>
-                  <div className="flex items-start gap-3"><GraduationCap size={16} className="mt-1 text-cyan-400" /><span>B.Tech Artificial Intelligence and Data Science • Arunai Engineering College</span></div>
-                  <div className="flex items-start gap-3"><Stars size={16} className="mt-1 text-cyan-400" /><span>CGPA 8.28 • Graduating 2026</span></div>
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2">
+            <div className="mt-10">
+              <div className="grid gap-4 lg:grid-cols-2">
                 <div className="rounded-[24px] border border-white/10 bg-slate-900/70 p-6">
                   <div className="flex items-center gap-3 text-cyan-300">
                     <UserRound size={18} />
@@ -273,13 +240,24 @@ function App() {
                 <div className="rounded-[24px] border border-white/10 bg-slate-900/70 p-6 sm:col-span-2">
                   <div className="flex items-center gap-3 text-emerald-300">
                     <TrendingUp size={18} />
-                    <span className="text-sm font-semibold uppercase tracking-[0.25em]">Strengths</span>
+                    <span className="text-sm font-semibold uppercase tracking-[0.25em]">Education</span>
                   </div>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">Rapid learning and adaptability in new tools and frameworks</div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">Clean problem decomposition with a practical engineering mindset</div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">Ability to connect data science insights to business value</div>
-                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">Strong communication and thoughtful collaboration</div>
+                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">
+                      <p className="font-semibold text-white">SSLC</p>
+                      <p className="mt-1">Government Girls Higher Secondary School, Kilpennathur</p>
+                      <p className="mt-1 text-slate-400">71.2% • TN State Board</p>
+                    </div>
+                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">
+                      <p className="font-semibold text-white">Higher Secondary</p>
+                      <p className="mt-1">Government Girls Higher Secondary School, Kilpennathur</p>
+                      <p className="mt-1 text-slate-400">Maths • 79% • TN State Board</p>
+                    </div>
+                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300 sm:col-span-2">
+                      <p className="font-semibold text-white">B.Tech Artificial Intelligence and Data Science</p>
+                      <p className="mt-1">Arunai Engineering College</p>
+                      <p className="mt-1 text-slate-400">CGPA 8.28 • Graduating 2026</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -404,39 +382,9 @@ function App() {
           </div>
         </section>
 
-        <section id="education" className="px-4 py-20 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-7xl grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="rounded-[32px] border border-white/10 bg-white/5 p-6 shadow-soft backdrop-blur-xl sm:p-8">
-              <SectionTitle eyebrow="Education" title="A strong academic base shaped by curiosity and discipline." description="My education has given me both technical grounding and the confidence to learn quickly." />
-              <div className="mt-8 space-y-4">
-                {educationEntries.map((entry) => (
-                  <div key={entry.title} className="rounded-[20px] border border-white/10 bg-slate-900/70 p-5">
-                    <p className="text-sm font-semibold uppercase tracking-[0.3em] text-cyan-400">{entry.period}</p>
-                    <h3 className="mt-2 text-lg font-semibold text-white">{entry.title}</h3>
-                    <p className="mt-1 text-sm text-slate-400">{entry.institution}</p>
-                    <p className="mt-3 text-sm leading-7 text-slate-300">{entry.detail}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-[32px] border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-800/80 p-6 shadow-soft backdrop-blur-xl sm:p-8">
-              <h3 className="text-2xl font-semibold text-white">Achievements</h3>
-              <div className="mt-8 space-y-4">
-                {achievements.map((achievement) => (
-                  <div key={achievement} className="flex items-start gap-3 rounded-[20px] border border-white/10 bg-white/5 p-4 text-sm leading-7 text-slate-300">
-                    <CircleCheckBig size={18} className="mt-1 text-cyan-400" />
-                    <span>{achievement}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section id="resume" className="px-4 py-20 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl rounded-[32px] border border-white/10 bg-white/5 p-6 shadow-soft backdrop-blur-xl sm:p-8 lg:p-10">
-            <SectionTitle eyebrow="Resume" title="A focused resume experience tailored for modern hiring teams." description="The portfolio is built to feel credible, clear, and easy to navigate for recruiters and hiring managers." />
+            <SectionTitle eyebrow="Resume" title="A focused resume experience tailored for modern hiring teams." description="The portfolio is designed to feel credible, clear, and easy to navigate for recruiters and hiring managers." />
             <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
               <div className="rounded-[28px] border border-white/10 bg-slate-900/70 p-6">
                 <div className="flex items-center justify-between">
@@ -458,12 +406,12 @@ function App() {
                 <h3 className="text-xl font-semibold text-white">Resume access</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-300">Open the PDF to review the full profile and download it for hiring workflows.</p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <a href="/Pachaiyammal_J_Resume.pdf" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:translate-y-[-2px]">
+                  <a href={resumeUrl} target="_blank" rel="noreferrer" download="Pachaiyammal_J_Resume.pdf" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:translate-y-[-2px]">
                     <Download size={16} />
-                    Download Resume
+                    Open Resume
                   </a>
-                  <a href="/Pachaiyammal_J_Resume.pdf" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/20">
-                    Open PDF <ArrowUpRight size={16} />
+                  <a href={resumeUrl} target="_blank" rel="noreferrer" download="Pachaiyammal_J_Resume.pdf" className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/20">
+                    Download PDF <ArrowUpRight size={16} />
                   </a>
                 </div>
               </div>
